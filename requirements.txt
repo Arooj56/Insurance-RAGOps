@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn[standard]
+qdrant-client
+pypdf
+python-dotenv
+python-multipart
+prometheus-client
+httpx
+sentence-transformers
+google-genai
+prometheus-fastapi-instrumentator
+tenacity

@@ -1,0 +1,28 @@
+
+groups:
+  - name: insurance-rag-alerts
+    rules:
+
+      - alert: HighAPILatency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 2
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: High API latency detected
+
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(http_requests_total[5m])), 0.001) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: API error rate is above 5 percent
+
+      - alert: APIDown
+        expr: up{job="insurance-rag-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: Insurance RAG API is unavailable
